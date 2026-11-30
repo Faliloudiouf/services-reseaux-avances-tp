@@ -1,0 +1,60 @@
+# Services Réseaux Avancés — Travaux pratiques
+
+**École Supérieure Polytechnique de Dakar — Département Génie Informatique**  
+**Étudiant :** Falilou DIOUF  
+**Classe :** L3 GLSI A  
+**Enseignant :** Dr Keba GUEYE  
+**Année :** 2026-2027
+
+## Comptes rendus
+
+| TP | Sujet | Compte rendu |
+|----|-------|--------------|
+| 1 | Mise en place du protocole SSH (connexion, clés, tunnel) | [TP1-SSH.md](TP1-SSH.md) |
+| 2 | Prise de contrôle à distance avec VNC et noVNC | [TP2-VNC-noVNC.md](TP2-VNC-noVNC.md) |
+| 3 | Configuration et utilisation de RDP | [TP3-RDP.md](TP3-RDP.md) |
+
+## Environnement de travail
+
+Les deux machines virtuelles tournent sous VirtualBox sur un ordinateur Dell. VM1 a deux cartes réseau : une en **mode pont** sur le Wi-Fi de la maison (192.168.1.0/24, adresses distribuées par la box), et une sur le **réseau privé hôte** de VirtualBox (192.168.50.0/24), partagé avec VM2. Un MacBook sert de poste client à partir du TP 2.
+
+| Machine | Rôle | Système | Adresse IP |
+|---------|------|---------|------------|
+| Dell Precision 3571 (hôte) | Hyperviseur, client SSH (TP 1), serveur RDP (TP 3) | Windows 11 Professionnel | `192.168.1.6` (TP 1), `192.168.1.22` (TP 2), `192.168.1.35` (TP 3) |
+| MacBook Pro | Client SSH, VNC et navigateur (TP 2), client RDP (TP 3) | macOS | `192.168.1.27` |
+| VM1 « Pentester » | Serveur SSH, Apache, MariaDB, VNC, noVNC ; client RDP Remmina (TP 3) | Ubuntu 24.04 LTS | Wi-Fi : `192.168.1.7` (TP 1), puis `192.168.1.23` (TP 2) ; privé hôte : `192.168.50.254` |
+| VM2 « Ethical-Hacker-Kali » | Client Linux (clés SSH, tunnel MariaDB) ; VM partagée par VRDE (TP 3) | Kali Linux | `192.168.50.11` |
+
+Les adresses Wi-Fi changent d'un jour à l'autre, car elles sont attribuées par le DHCP de la box.
+
+Virtualisation : Oracle VirtualBox 7 avec l'Extension Pack.
+
+```
+        Wi-Fi de la maison 192.168.1.0/24
+   ┌──────────────┬───────────────────┬──────────────────┐
+   │              │                   │                  │
+MacBook       Dell (Windows)    VM1 « Pentester »        │
+(client)      (hôte des VM)     (pont sur le Wi-Fi)      │
+                                      │
+                    Réseau privé hôte 192.168.50.0/24
+                                      │
+                                 VM2 « Kali »
+```
+
+### Note sur le réseau Wi-Fi
+
+Au début du TP 2, le Mac n'arrivait pas à joindre le Dell ni la VM. Le diagnostic, mené couche par couche, a écarté une à une les hypothèses : pare-feu du Mac (désactivé), pare-feu de Windows (il ne bloque pas ARP), VirtualBox (le problème persistait VM éteinte), changement d'adresse, borne ou canal différents, filtrage MAC de la box. Les requêtes **ARP** échouaient dans les deux sens entre le Mac et le Dell, alors que chacun joignait la box et les autres appareils. Conclusion : le réseau Wi-Fi principal de la box **isole ses clients** entre eux, un réglage non modifiable avec le compte utilisateur de la box. En connectant le Mac et le Dell à un autre réseau Wi-Fi de la box (SSID secondaire en 5 GHz), les machines ont pu communiquer.
+
+## Organisation du dépôt
+
+```
+.
+├── README.md
+├── TP1-SSH.md
+├── TP2-VNC-noVNC.md
+├── TP3-RDP.md
+└── captures/
+    ├── tp1-ssh/
+    ├── tp2-vnc-novnc/
+    └── tp3-rdp/
+```
