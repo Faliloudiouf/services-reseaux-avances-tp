@@ -13,6 +13,7 @@
 | 1 | Mise en place du protocole SSH (connexion, clés, tunnel) | [TP1-SSH.md](TP1-SSH.md) |
 | 2 | Prise de contrôle à distance avec VNC et noVNC | [TP2-VNC-noVNC.md](TP2-VNC-noVNC.md) |
 | 3 | Configuration et utilisation de RDP | [TP3-RDP.md](TP3-RDP.md) |
+| 4 | Serveur DHCP Kea : réservation, cycle DORA, MySQL et API REST | [TP4-DHCP-Kea.md](TP4-DHCP-Kea.md) |
 
 ## Environnement de travail
 
@@ -22,8 +23,8 @@ Les deux machines virtuelles tournent sous VirtualBox sur un ordinateur Dell. VM
 |---------|------|---------|------------|
 | Dell Precision 3571 (hôte) | Hyperviseur, client SSH (TP 1), serveur RDP (TP 3) | Windows 11 Professionnel | `192.168.1.6` (TP 1), `192.168.1.22` (TP 2), `192.168.1.35` (TP 3) |
 | MacBook Pro | Client SSH, VNC et navigateur (TP 2), client RDP (TP 3) | macOS | `192.168.1.27` |
-| VM1 « Pentester » | Serveur SSH, Apache, MariaDB, VNC, noVNC ; client RDP Remmina (TP 3) | Ubuntu 24.04 LTS | Wi-Fi : `192.168.1.7` (TP 1), puis `192.168.1.23` (TP 2) ; privé hôte : `192.168.50.254` |
-| VM2 « Ethical-Hacker-Kali » | Client Linux (clés SSH, tunnel MariaDB) ; VM partagée par VRDE (TP 3) | Kali Linux | `192.168.50.11` |
+| VM1 « Pentester » | Serveur SSH, Apache, MariaDB, VNC, noVNC ; client RDP Remmina (TP 3) ; serveur DHCP Kea (TP 4) | Ubuntu 24.04 LTS | Wi-Fi : `192.168.1.7` (TP 1), puis `192.168.1.23` (TP 2) ; privé hôte : `192.168.50.254` |
+| VM2 « Ethical-Hacker-Kali » | Client Linux (clés SSH, tunnel MariaDB) ; VM partagée par VRDE (TP 3) ; client DHCP (TP 4) | Kali Linux | `192.168.50.11` ; `192.168.50.50` réservée (TP 4) |
 
 Les adresses Wi-Fi changent d'un jour à l'autre, car elles sont attribuées par le DHCP de la box.
 
@@ -53,8 +54,12 @@ Au début du TP 2, le Mac n'arrivait pas à joindre le Dell ni la VM. Le diagnos
 ├── TP1-SSH.md
 ├── TP2-VNC-noVNC.md
 ├── TP3-RDP.md
+├── TP4-DHCP-Kea.md
+├── scripts/
+│   └── tp4-dhcp-kea/
 └── captures/
     ├── tp1-ssh/
     ├── tp2-vnc-novnc/
-    └── tp3-rdp/
+    ├── tp3-rdp/
+    └── tp4-dhcp-kea/
 ```
