@@ -1,0 +1,16 @@
+include "/etc/bind/tsig-transfert.key";
+zone "groupe50.lab" {
+    type master;
+    file "/etc/bind/db.groupe50.lab";
+    allow-transfer { key transfert-ns1-ns2; };
+    also-notify { 192.168.50.11; };
+    notify yes;
+};
+
+zone "50.168.192.in-addr.arpa" {
+    type master;
+    file "/etc/bind/db.192.168.50";
+    allow-transfer { key transfert-ns1-ns2; };
+    also-notify { 192.168.50.11; };
+    notify yes;
+};

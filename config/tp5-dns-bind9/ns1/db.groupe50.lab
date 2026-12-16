@@ -1,0 +1,31 @@
+$TTL 86400
+@   IN  SOA  ns1.groupe50.lab. admin.groupe50.lab. (
+             2026121602  ; serial (AAAAMMJJnn)
+             3600        ; refresh : ns2 verifie toutes les heures
+             900         ; retry   : nouvel essai apres 15 min si echec
+             604800      ; expire  : ns2 abandonne la zone apres 7 jours sans ns1
+             86400 )     ; TTL negatif : duree de cache d'un "n'existe pas"
+
+; Serveurs de noms
+@        IN  NS     ns1.groupe50.lab.
+@        IN  NS     ns2.groupe50.lab.
+
+; Serveur de mail (priorite 10)
+@        IN  MX 10  mail.groupe50.lab.
+
+; Texte libre
+@        IN  TXT    "Groupe 50 - TP DNS BIND9 - L3 GLSI ESP Dakar"
+
+; Machines (A)
+gw       IN  A      192.168.50.254
+dhcp     IN  A      192.168.50.5
+ns1      IN  A      192.168.50.10
+ns2      IN  A      192.168.50.11
+srv-web  IN  A      192.168.50.20
+mail     IN  A      192.168.50.20
+client1  IN  A      192.168.50.30
+
+; Alias (CNAME)
+ssh      IN  CNAME  srv-web
+novnc    IN  CNAME  srv-web
+www      IN  CNAME  srv-web

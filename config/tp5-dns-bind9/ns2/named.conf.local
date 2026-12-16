@@ -1,0 +1,17 @@
+include "/etc/bind/tsig-transfert.key";
+
+server 192.168.50.10 {
+    keys { transfert-ns1-ns2; };
+};
+
+zone "groupe50.lab" {
+    type secondary;
+    primaries { 192.168.50.10; };
+    file "/var/cache/bind/db.groupe50.lab";
+};
+
+zone "50.168.192.in-addr.arpa" {
+    type secondary;
+    primaries { 192.168.50.10; };
+    file "/var/cache/bind/db.192.168.50";
+};
