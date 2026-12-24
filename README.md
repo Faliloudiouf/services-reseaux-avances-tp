@@ -15,6 +15,7 @@
 | 3 | Configuration et utilisation de RDP | [TP3-RDP.md](TP3-RDP.md) |
 | 4 | Serveur DHCP Kea : réservation, cycle DORA, MySQL et API REST | [TP4-DHCP-Kea.md](TP4-DHCP-Kea.md) |
 | 5 | Serveur DNS BIND9 : cache, zones, secondaire, TSIG et sécurisation | [TP5-DNS-BIND9.md](TP5-DNS-BIND9.md) |
+| 6 | Partage de fichiers SMB : Windows serveur, puis Samba sous Linux | [TP6-SMB-Samba.md](TP6-SMB-Samba.md) |
 
 ## Environnement de travail
 
@@ -22,9 +23,9 @@ Les deux machines virtuelles tournent sous VirtualBox sur un ordinateur Dell. VM
 
 | Machine | Rôle | Système | Adresse IP |
 |---------|------|---------|------------|
-| Dell Precision 3571 (hôte) | Hyperviseur, client SSH (TP 1), serveur RDP (TP 3), client1 (TP 5) | Windows 11 Professionnel | `192.168.1.6` (TP 1), `192.168.1.22` (TP 2), `192.168.1.35` (TP 3) ; `192.168.50.30` réservée (TP 5) |
+| Dell Precision 3571 (hôte) | Hyperviseur, client SSH (TP 1), serveur RDP (TP 3), client1 (TP 5), serveur puis client SMB (TP 6) | Windows 11 Professionnel | `192.168.1.6` (TP 1), `192.168.1.22` (TP 2), `192.168.1.35` (TP 3) ; `192.168.50.30` réservée (TP 5) ; `192.168.1.39` (TP 6) |
 | MacBook Pro | Client SSH, VNC et navigateur (TP 2), client RDP (TP 3) | macOS | `192.168.1.27` |
-| VM1 « Pentester » | Serveur SSH, Apache, MariaDB, VNC, noVNC ; client RDP Remmina (TP 3) ; serveur DHCP Kea (TP 4) ; DNS primaire ns1 (TP 5) | Ubuntu 24.04 LTS | Wi-Fi : `192.168.1.7` (TP 1), puis `192.168.1.23` (TP 2) ; privé hôte : `192.168.50.254`, plus `.5`, `.10`, `.20` (TP 5) |
+| VM1 « Pentester » | Serveur SSH, Apache, MariaDB, VNC, noVNC ; client RDP Remmina (TP 3) ; serveur DHCP Kea (TP 4) ; DNS primaire ns1 (TP 5) ; client SMB puis serveur Samba (TP 6) | Ubuntu 24.04 LTS | Wi-Fi : `192.168.1.7` (TP 1), puis `192.168.1.23` (TP 2) ; privé hôte : `192.168.50.254`, plus `.5`, `.10`, `.20` (TP 5) |
 | VM2 « Ethical-Hacker-Kali » | Client Linux (clés SSH, tunnel MariaDB) ; VM partagée par VRDE (TP 3) ; client DHCP (TP 4) ; DNS secondaire ns2 (TP 5) | Kali Linux | `192.168.50.11` ; `192.168.50.50` réservée (TP 4) ; `192.168.50.11` réservée (TP 5) |
 
 Les adresses Wi-Fi changent d'un jour à l'autre, car elles sont attribuées par le DHCP de la box.
@@ -57,8 +58,10 @@ Au début du TP 2, le Mac n'arrivait pas à joindre le Dell ni la VM. Le diagnos
 ├── TP3-RDP.md
 ├── TP4-DHCP-Kea.md
 ├── TP5-DNS-BIND9.md
+├── TP6-SMB-Samba.md
 ├── config/
-│   └── tp5-dns-bind9/     (named.conf, zones, sshd_config)
+│   ├── tp5-dns-bind9/     (named.conf, zones, sshd_config)
+│   └── tp6-smb-samba/     (smb.conf, extrait de fstab)
 ├── scripts/
 │   └── tp4-dhcp-kea/
 └── captures/
@@ -66,5 +69,6 @@ Au début du TP 2, le Mac n'arrivait pas à joindre le Dell ni la VM. Le diagnos
     ├── tp2-vnc-novnc/
     ├── tp3-rdp/
     ├── tp4-dhcp-kea/
-    └── tp5-dns-bind9/
+    ├── tp5-dns-bind9/
+    └── tp6-smb-samba/
 ```
