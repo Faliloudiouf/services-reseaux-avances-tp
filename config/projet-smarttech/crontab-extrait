@@ -1,0 +1,3 @@
+# Extrait de la crontab du serveur : démarrage automatique de TigerVNC et de noVNC
+@reboot /usr/bin/vncserver :2 -localhost yes
+@reboot sleep 15 && /opt/noVNC/utils/novnc_proxy --vnc localhost:5902 --listen 192.168.50.10:6080 >> /home/falilou/novnc.log 2>&1

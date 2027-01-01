@@ -1,0 +1,3 @@
+# Extrait de /etc/fstab (client Kali) : montage persistant du partage Projets
+# Les identifiants sont dans /root/.smbcredentials (root:root, mode 600), jamais ici.
+//projets.glsi.local/Projets /mnt/projets cifs credentials=/root/.smbcredentials,vers=3.0,uid=1000,gid=1000,_netdev,nofail 0 0

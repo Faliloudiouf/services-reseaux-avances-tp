@@ -1,0 +1,8 @@
+// Extrait de /etc/bind/named.conf.local : zone ajoutée pour le projet.
+// La zone inverse 50.168.192.in-addr.arpa était déjà déclarée au TP 5.
+zone "glsi.local" {
+    type master;
+    file "/etc/bind/db.glsi.local";
+    allow-transfer { none; };
+    notify no;
+};

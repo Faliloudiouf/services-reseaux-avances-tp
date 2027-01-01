@@ -17,6 +17,12 @@
 | 5 | Serveur DNS BIND9 : cache, zones, secondaire, TSIG et sécurisation | [TP5-DNS-BIND9.md](TP5-DNS-BIND9.md) |
 | 6 | Partage de fichiers SMB : Windows serveur, puis Samba sous Linux | [TP6-SMB-Samba.md](TP6-SMB-Samba.md) |
 
+## Projet de mi-parcours
+
+| Projet | Sujet | Compte rendu |
+|--------|-------|--------------|
+| SMARTTECH INFORMATIQUE | Intégration de Kea, BIND9, SSH, RDP, VNC/noVNC et Samba dans une entreprise, avec Mahuna Olympe ATCHATIN | [PROJET-SMARTTECH.md](PROJET-SMARTTECH.md) ([PDF](rapport/Rapport_SMARTTECH_DIOUF_ATCHATIN.pdf)) |
+
 ## Environnement de travail
 
 Les deux machines virtuelles tournent sous VirtualBox sur un ordinateur Dell. VM1 a deux cartes réseau : une en **mode pont** sur le Wi-Fi de la maison (192.168.1.0/24, adresses distribuées par la box), et une sur le **réseau privé hôte** de VirtualBox (192.168.50.0/24), partagé avec VM2. Un MacBook sert de poste client à partir du TP 2.
@@ -59,16 +65,21 @@ Au début du TP 2, le Mac n'arrivait pas à joindre le Dell ni la VM. Le diagnos
 ├── TP4-DHCP-Kea.md
 ├── TP5-DNS-BIND9.md
 ├── TP6-SMB-Samba.md
+├── PROJET-SMARTTECH.md
+├── rapport/                (version PDF du projet)
 ├── config/
 │   ├── tp5-dns-bind9/     (named.conf, zones, sshd_config)
-│   └── tp6-smb-samba/     (smb.conf, extrait de fstab)
+│   ├── tp6-smb-samba/     (smb.conf, extrait de fstab)
+│   └── projet-smarttech/  (Kea, zones BIND9, smb.conf, extraits)
 ├── scripts/
-│   └── tp4-dhcp-kea/
+│   ├── tp4-dhcp-kea/
+│   └── projet-smarttech/  (matrice.sh)
 └── captures/
     ├── tp1-ssh/
     ├── tp2-vnc-novnc/
     ├── tp3-rdp/
     ├── tp4-dhcp-kea/
     ├── tp5-dns-bind9/
-    └── tp6-smb-samba/
+    ├── tp6-smb-samba/
+    └── projet-smarttech/
 ```
